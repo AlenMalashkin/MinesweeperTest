@@ -8,5 +8,6 @@ namespace Project.Code.Logic.Field
     {
         public CellView[,] CellViews { get; }
         public CellModel[,] CellModels { get; }
+        public void ShowMines();
     }
 }

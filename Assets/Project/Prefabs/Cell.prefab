@@ -167,3 +167,4 @@ MonoBehaviour:
   - number: 8
     sprite: {fileID: 21300000, guid: 3de5b33768d2cc0459db233b8ee675d5, type: 3}
   defaultSprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  mineSprite: {fileID: 21300000, guid: 88e75b5c538dbf2498399efc22f35001, type: 3}

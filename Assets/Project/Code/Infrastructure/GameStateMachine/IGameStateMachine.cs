@@ -4,6 +4,6 @@ namespace Project.Code.Infrastructure.GameStateMachine
 {
     public interface IGameStateMachine
     {
-        void Enter<T>() where T : IExitableState;
+        void Enter<T>() where T : IEnterableState;
     }
 }

@@ -67,7 +67,7 @@ namespace Project.Code.Logic.Field
             
             _minesInNeighboursCounter.CountMinesInNeighbours();
             
-            _field.CellViews[startX, startY].OpenCell(_field.CellModels[startX, startY].MinesInNeighbours);
+            _field.CellViews[startX, startY].OpenCell(_field.CellModels[startX, startY].MinesInNeighbours, CellType.Empty);
         }
         
         private void CalculateStartCoordinates(out int startX, out int startY)

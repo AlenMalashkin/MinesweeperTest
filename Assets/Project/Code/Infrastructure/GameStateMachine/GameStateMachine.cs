@@ -12,34 +12,42 @@ namespace Project.Code.Infrastructure.GameStateMachine
 {
     public class GameStateMachine : IGameStateMachine
     {
-        private readonly Dictionary<Type, IExitableState> _states;
+        private readonly Dictionary<Type, IEnterableState> _states;
 
-        private IExitableState _currentState;
+        private IEnterableState _currentState;
 
         public GameStateMachine(ISceneLoader sceneLoader)
         {
-            _states = new Dictionary<Type, IExitableState>
+            _states = new Dictionary<Type, IEnterableState>
             {
                 [typeof(BootstrapState)] = new BootstrapState(this, sceneLoader),
+
                 [typeof(GamePrepareState)] = new GamePrepareState(this, sceneLoader,
                     ServiceLocator.Container.Resolve<IFieldInitializer>(),
                     ServiceLocator.Container.Resolve<IField>(), ServiceLocator.Container.Resolve<ICameraFitter>()),
+
                 [typeof(GameState)] = new GameState(this, ServiceLocator.Container.Resolve<IFieldInitializer>(),
-                    ServiceLocator.Container.Resolve<ICellClickSubscriber>(), ServiceLocator.Container.Resolve<IField>(),
+                    ServiceLocator.Container.Resolve<ICellClickSubscriber>(),
+                    ServiceLocator.Container.Resolve<IField>(),
                     ServiceLocator.Container.Resolve<IGameResultDefiner>()),
+
                 [typeof(GameOverState)] = new GameOverState(this, ServiceLocator.Container.Resolve<IUIFactory>())
             };
         }
 
-        public void Enter<T>() where T : IExitableState
+        public void Enter<T>() where T : IEnterableState
         {
             ChangeState<T>();
         }
 
-        private void ChangeState<T>() where T : IExitableState
+        private void ChangeState<T>() where T : IEnterableState
         {
-            _currentState?.Exit();
-            var newState = _states[typeof(T)] as IState;
+            if (_currentState is IExitableState exitableState)
+            {
+                exitableState.Exit();
+            }
+
+            var newState = _states[typeof(T)];
             _currentState = newState;
             newState?.Enter();
         }

@@ -36,7 +36,7 @@ namespace Project.Code.Logic.Field
             if (start.Type == CellType.WithMine)
             {
                 _field.CellModels[startX, startY].OpenCell();
-                _field.CellViews[startX, startY].OpenCell(_field.CellModels[startX, startY].MinesInNeighbours);
+                _field.CellViews[startX, startY].OpenCell(_field.CellModels[startX, startY].MinesInNeighbours, start.Type);
                 return;
             }
 
@@ -59,7 +59,7 @@ namespace Project.Code.Logic.Field
                 }
 
                 cell.OpenCell();
-                _field.CellViews[x, y].OpenCell(_field.CellModels[x, y].MinesInNeighbours);
+                _field.CellViews[x, y].OpenCell(_field.CellModels[x, y].MinesInNeighbours, _field.CellModels[x, y].Type);
 
                 if (cell.MinesInNeighbours != 0)
                 {

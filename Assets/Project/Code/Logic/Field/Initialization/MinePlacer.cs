@@ -5,20 +5,20 @@ using UnityEngine;
 
 namespace Project.Code.Logic.Field
 {
-    internal sealed class MinePlacer
+    public sealed class MinePlacer
     {
         private readonly FieldConfig _fieldConfig;
         private readonly IField _field;
         private readonly System.Random _random;
 
-        internal MinePlacer(FieldConfig fieldConfig, IField field, int? seed = null)
+        public MinePlacer(FieldConfig fieldConfig, IField field, int? seed = null)
         {
             _fieldConfig = fieldConfig;
             _field = field;
             _random = seed.HasValue ? new System.Random(seed.Value) : new System.Random();
         }
 
-        internal void PlaceMines(int startX, int startY)
+        public void PlaceMines(int startX, int startY)
         {
             var cells = _field.CellModels;
             var fieldWidth = _fieldConfig.FieldWidth;

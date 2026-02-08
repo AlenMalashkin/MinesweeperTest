@@ -3,18 +3,18 @@ using Project.Code.Logic.Cells;
 
 namespace Project.Code.Logic.Field
 {
-    internal sealed class MinesInNeighboursCounter
+    public sealed class MinesInNeighboursCounter
     {
         private readonly IField _field;
         private readonly FieldConfig _fieldConfig;
 
-        internal MinesInNeighboursCounter(FieldConfig fieldConfig, IField field)
+        public MinesInNeighboursCounter(FieldConfig fieldConfig, IField field)
         {
             _field = field;
             _fieldConfig = fieldConfig;
         }
 
-        internal void CountMinesInNeighbours()
+        public void CountMinesInNeighbours()
         {
             var cells = _field.CellModels;
             var width = _fieldConfig.FieldWidth;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Project.Code.Logic.Cells;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -26,6 +27,7 @@ namespace Project.Code.Views.FieldViews
 
         [SerializeField] private CellSprite[] sprites;
         [SerializeField] private Sprite defaultSprite;
+        [SerializeField] private Sprite mineSprite;
 
         private Coordinate _cellCoordinates;
         private SpriteRenderer _renderer;
@@ -56,9 +58,14 @@ namespace Project.Code.Views.FieldViews
             _cellCoordinates = coordinates;
         }
 
-        public void OpenCell(int minesCount)
+        public void OpenCell(int minesCount, CellType cellType)
         {
-            _renderer.sprite = _cellViews[minesCount];
+            _renderer.sprite = cellType switch
+            {
+                CellType.Empty => _cellViews[minesCount],
+                CellType.WithMine => mineSprite,
+                _ => throw new ArgumentOutOfRangeException(nameof(cellType), cellType, null)
+            };
         }
 
         public void SwitchFlag()
@@ -66,6 +73,11 @@ namespace Project.Code.Views.FieldViews
             _isFlagged = !_isFlagged;
 
             _renderer.color = _isFlagged ? Color.red : Color.white;
+        }
+
+        public void ShowMine()
+        {
+            _renderer.sprite = mineSprite;
         }
 
         public void ResetCell()

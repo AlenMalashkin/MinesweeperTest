@@ -7,6 +7,8 @@ namespace Project.Code.Infrastructure.GameStateMachine.States
 {
     public class GamePrepareState : IState
     {
+        private const string MainSceneId = "Main";
+        
         private readonly GameStateMachine _gameStateMachine;
         private readonly ISceneLoader _sceneLoader;
         private readonly IFieldInitializer _fieldInitializer;
@@ -25,7 +27,12 @@ namespace Project.Code.Infrastructure.GameStateMachine.States
 
         public void Enter()
         {
-            _sceneLoader.LoadSceneAsync("Main", OnLoad);
+            _sceneLoader.LoadSceneAsync(MainSceneId, OnLoad);
+        }
+
+        public void Exit()
+        {
+            UnSubscribeOnStarGame();
         }
 
         private void OnLoad()
@@ -35,11 +42,6 @@ namespace Project.Code.Infrastructure.GameStateMachine.States
             SubscribeOnStartGame();
 
             _cameraFitter.Fit();
-        }
-
-        public void Exit()
-        {
-            UnSubscribeOnStarGame();
         }
 
         private void SubscribeOnStartGame()

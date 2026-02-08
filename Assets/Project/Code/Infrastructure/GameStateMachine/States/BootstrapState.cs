@@ -1,12 +1,8 @@
-using Project.Code.Infrastructure.Configs;
-using Project.Code.Infrastructure.Factories;
 using Project.Code.Infrastructure.SceneLoader;
-using Project.Code.Infrastructure.Services;
-using Project.Code.Infrastructure.Services.ConfigLoader;
 
 namespace Project.Code.Infrastructure.GameStateMachine.States
 {
-    public class BootstrapState : IState
+    public class BootstrapState : IEnterableState
     {
         private const string BootstrapSceneId = "Bootstrap";
 
@@ -27,11 +23,6 @@ namespace Project.Code.Infrastructure.GameStateMachine.States
         private void OnLoad()
         {
             _gameStateMachine.Enter<GamePrepareState>();
-        }
-
-        public void Exit()
-        {
-            
         }
     }
 }

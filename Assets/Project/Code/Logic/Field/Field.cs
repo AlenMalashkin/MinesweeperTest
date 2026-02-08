@@ -1,9 +1,6 @@
-using System;
 using Project.Code.Infrastructure.Configs;
-using Project.Code.Infrastructure.Factories;
 using Project.Code.Logic.Cells;
 using Project.Code.Views.FieldViews;
-using UnityEngine;
 
 namespace Project.Code.Logic.Field
 {
@@ -19,6 +16,20 @@ namespace Project.Code.Logic.Field
         {
             _cellViews = new CellView[fieldConfig.FieldWidth, fieldConfig.FieldHeight];
             _cellModels = new CellModel[fieldConfig.FieldWidth, fieldConfig.FieldHeight];
+        }
+        
+        public void ShowMines()
+        {
+            for (int i = 0; i < _cellModels.GetLength(0); i++)
+            {
+                for (int j = 0; j < _cellModels.GetLength(1); j++)
+                {
+                    if (_cellModels[i, j].Type == CellType.WithMine)
+                    {
+                        _cellViews[i, j].ShowMine();
+                    }
+                }
+            }
         }
     }
 }

@@ -5,6 +5,10 @@ namespace Project.Code.Logic.Camera
 {
     public class CameraFitter : ICameraFitter
     {
+        private const float HalfFactor = 0.5f;
+        private const float CenterFactor = 0.45f;
+        private const float Padding = 0.5f;
+        
         private readonly FieldConfig _fieldConfig;
 
         public CameraFitter(FieldConfig fieldConfig)
@@ -20,19 +24,19 @@ namespace Project.Code.Logic.Camera
             var mainCamera = UnityEngine.Camera.main;
             mainCamera.orthographic = true;
 
-            float fieldWidth = width * _fieldConfig.CellSize;
-            float fieldHeight = height * _fieldConfig.CellSize;
+            var fieldWidth = width * _fieldConfig.CellSize;
+            var fieldHeight = height * _fieldConfig.CellSize;
 
-            var centerX = Vector3.zero.x + fieldWidth * 0.45f;
-            var centerY = Vector3.zero.y + fieldHeight * 0.45f;
+            var centerX = Vector3.zero.x + fieldWidth * CenterFactor;
+            var centerY = Vector3.zero.y + fieldHeight * CenterFactor;
 
             var pos = mainCamera.transform.position;
             mainCamera.transform.position = new Vector3(centerX, centerY, pos.z);
 
             var aspect = mainCamera.aspect;
 
-            var sizeByHeight = fieldHeight * 0.5f + 0.5f;
-            var sizeByWidth = (fieldWidth * 0.5f + 0.5f) / aspect;
+            var sizeByHeight = fieldHeight * HalfFactor + Padding;
+            var sizeByWidth = (fieldWidth * HalfFactor + Padding) / aspect;
 
             mainCamera.orthographicSize = Mathf.Max(sizeByHeight, sizeByWidth);
         }

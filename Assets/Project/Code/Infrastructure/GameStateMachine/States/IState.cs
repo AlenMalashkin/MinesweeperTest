@@ -1,6 +1,10 @@
 namespace Project.Code.Infrastructure.GameStateMachine.States
 {
-    public interface IState : IExitableState
+    public interface IState : IExitableState, IEnterableState
+    {
+    }
+    
+    public interface IEnterableState
     {
         void Enter();
     }

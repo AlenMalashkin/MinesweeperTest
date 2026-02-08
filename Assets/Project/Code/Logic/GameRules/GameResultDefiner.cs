@@ -1,6 +1,5 @@
 using System.Linq;
 using Project.Code.Infrastructure.Configs;
-using Project.Code.Infrastructure.GameStateMachine.States;
 using Project.Code.Logic.Cells;
 using Project.Code.Logic.Field;
 

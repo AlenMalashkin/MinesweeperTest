@@ -14,7 +14,7 @@ namespace Project.Code.Infrastructure.Configs
         
         [Range(5, 10)] [SerializeField] private int fieldWidth;
         [Range(5, 10)] [SerializeField] private int fieldHeight;
-        [Range(5, 10)] [SerializeField] private int minesCount;
+        [Range(1, 23)] [SerializeField] private int minesCount;
         [SerializeField] private float cellSize;
         [SerializeField] private CellView cellViewPrefab;
     }

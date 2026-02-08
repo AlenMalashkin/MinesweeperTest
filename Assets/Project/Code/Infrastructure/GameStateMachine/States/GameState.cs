@@ -1,4 +1,3 @@
-using Project.Code.Infrastructure.Configs;
 using Project.Code.Logic.Field;
 using Project.Code.Logic.GameRules;
 using Project.Code.Views.FieldViews;
@@ -38,6 +37,8 @@ namespace Project.Code.Infrastructure.GameStateMachine.States
             _cellClickSubscriber.UnSubscribeOnCellLeftClicks();
             _cellClickSubscriber.UnSubscribeOnCellRightClicks();
 
+            _field.ShowMines();
+            
             UnSubscribeOnResultDefinition();
         }
 

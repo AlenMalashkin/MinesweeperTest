@@ -6,7 +6,7 @@ namespace Project.Code.Infrastructure.SceneLoader
 {
     public class SceneLoader : ISceneLoader
     {
-        private ICoroutineRunner _coroutineRunner;
+        private readonly ICoroutineRunner _coroutineRunner;
 
         public SceneLoader(ICoroutineRunner coroutineRunner)
         {
@@ -34,11 +34,6 @@ namespace Project.Code.Infrastructure.SceneLoader
             }
             
             onLoad?.Invoke();
-        }
-
-        public void LoadSceneAsync(string sceneId)
-        {
-            throw new NotImplementedException();
         }
     }
 }
